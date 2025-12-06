@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* Additional Admin-specific Styles */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--space-lg);
+            align-items: start;
+        }
+        
+        .admin-sidebar {
+            position: sticky;
+            top: var(--space-xl);
+            background-color: var(--surface);
+            border-radius: 12px;
+            padding: var(--space-md);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        
+        .admin-nav-btn {
+            width: 100%;
+            text-align: left;
+            padding: var(--space-sm);
+            border-radius: 6px;
+            transition: all var(--transition-fast);
+        }
+        
+        .admin-nav-btn:hover, .admin-nav-btn.active {
+            background-color: var(--surface-light);
+            color: var(--primary);
+        }
+        
+        .admin-content {
+            display: grid;
+            gap: var(--space-xl);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn var(--transition-normal) forwards;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .genre-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+            max-height: 300px;
+            overflow-y: auto;
+            padding: var(--space-xs);
+        }
+        
+        .genre-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-xs) var(--space-sm);
+            background: var(--surface-light);
+            border-radius: 6px;
+            transition: all var(--transition-fast);
+            font-size: 0.9rem;
+        }
+        
+        .genre-item:hover {
+            background: var(--surface);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+        
+        .delete-btn {
+            background-color: var(--error) !important;
+        }
+        
+        .delete-btn:hover {
+            background-color: #ff3d3d !important;
+        }
+        
+        .section-header {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .section-header p {
+            color: var(--on-background);
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        .result-message {
+            padding: var(--space-sm);
+            border-radius: var(--radius-sm);
+            margin-top: var(--space-md);
+        }
+
+        .success {
+            background-color: var(--success-light);
+            color: var(--success-dark);
+        }
+
+        .error {
+            background-color: var(--error-light);
+            color: var(--error-dark);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-sidebar {
+                position: static;
+            }
+            
+            .genre-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1>Admin Panel</h1>
+            <div class="user-nav">
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                <a href="/admin/feedback-management" class="btn btn-primary">
+                    <i class="fas fa-comments"></i> View Feedback
+                </a>
+                <a href="/" class="btn btn-primary">Back to Site</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <div class="admin-content">
+            <section id="genre-management" class="card section-content active">
+                <div class="section-header">
+                    <h2>Manage Genres</h2>
+                    <p>Add or remove visual novel genres</p>
+                </div>
+                
+                <form id="add-genre-form" class="form-group">
+                    <label for="genre-name" class="form-label">Genre Name:</label>
+                    <input type="text" id="genre-name" class="form-input" required placeholder="Enter genre name">
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Add Genre</button>
+                    </div>
+                </form>
+                
+                <h3 style="margin: var(--space-md) 0 var(--space-sm) 0; font-size: 1.2rem;">Existing Genres</h3>
+                <div id="genre-list" class="genre-container"></div>
+            </section>
+            
+            <section id="novel-management" class="card section-content">
+                <div class="section-header">
+                    <h2>Manage Visual Novels</h2>
+                    <p>Add, edit, or remove visual novels from the database</p>
+                </div>
+                
+                <div class="management-tabs" style="margin-bottom: var(--space-md);">
+                    <button class="tab-btn btn btn-secondary active" data-tab="add">Add Novel</button>
+                    <button class="tab-btn btn btn-secondary" data-tab="edit">Edit Novel</button>
+                    <button class="tab-btn btn btn-secondary" data-tab="delete">Delete Novel</button>
+                </div>
+                
+                <div id="add-tab" class="tab-content active">
+                    <form id="add-novel-form">
+                        <div class="form-group">
+                            <label for="title" class="form-label">Title:</label>
+                            <input type="text" id="title" class="form-input" required placeholder="Visual novel title">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="developer" class="form-label">Developer:</label>
+                            <input type="text" id="developer" class="form-input" required placeholder="Studio/Developer name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="releaseDate" class="form-label">Release Date:</label>
+                            <input type="date" id="releaseDate" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="genre" class="form-label">Genre:</label>
+                            <select id="genre" class="form-input" required>
+                                <option value="">Select a Genre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description" class="form-label">Description:</label>
+                            <textarea id="description" class="form-input" rows="5" required placeholder="Enter a detailed description"></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Novel</button>
+                            <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="edit-tab" class="tab-content">
+                    <form id="edit-novel-form">
+                        <div class="form-group">
+                            <label for="edit-id" class="form-label">Novel ID:</label>
+                            <input type="number" id="edit-id" class="form-input" required placeholder="Enter novel ID">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-title" class="form-label">Title:</label>
+                            <input type="text" id="edit-title" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-developer" class="form-label">Developer:</label>
+                            <input type="text" id="edit-developer" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-releaseDate" class="form-label">Release Date:</label>
+                            <input type="date" id="edit-releaseDate" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-genre" class="form-label">Genre:</label>
+                            <select id="edit-genre" class="form-input" required>
+                                <option value="">Select a Genre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-description" class="form-label">Description:</label>
+                            <textarea id="edit-description" class="form-input" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Update Novel</button>
+                            <button type="reset" class="btn btn-secondary">Reset Changes</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="delete-tab" class="tab-content">
+                    <form id="delete-novel-form">
+                        <div class="form-group">
+                            <label for="delete-id" class="form-label">Novel ID:</label>
+                            <input type="number" id="delete-id" class="form-input" required placeholder="Enter novel ID to delete">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn delete-btn">Delete Novel</button>
+                        </div>
+                    </form>
+                    <div id="delete-result" class="result-message"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load genres
+            await loadGenres();
+            
+            // Navigation functionality
+            const navBtns = document.querySelectorAll('.admin-nav-btn');
+            const sections = document.querySelectorAll('.section-content');
+            
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active nav button
+                    navBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Show corresponding section
+                    const sectionId = btn.dataset.section;
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if(section.id === sectionId) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    document.getElementById(`${btn.dataset.tab}-tab`).classList.add('active');
+                });
+            });
+
+            // Logout functionality
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/logout', { method: 'POST' });
+                    if (response.ok) {
+                        window.location.href = '/';
+                    }
+                } catch (error) {
+                    console.error('Error logging out:', error);
+                    alert('Error logging out. Please try again.');
+                }
+            });
+
+            // Add genre form
+            const addGenreForm = document.getElementById('add-genre-form');
+            if (addGenreForm) {
+                addGenreForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('genre-name').value.trim();
+                    
+                    try {
+                        const response = await fetch('/add-genre', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name })
+                        });
+                        
+                        if (response.ok) {
+                            alert('Genre added successfully');
+                            document.getElementById('genre-name').value = '';
+                            await loadGenres();
+                            updateStats();
+                        } else {
+                            const error = await response.text();
+                            alert(`Error: ${error}`);
+                        }
+                    } catch (error) {
+                        console.error('Error adding genre:', error);
+                        alert('Failed to add genre. Please try again.');
+                    }
+                });
+            }
+
+            // Add novel form
+            const addNovelForm = document.getElementById('add-novel-form');
+            if (addNovelForm) {
+                addNovelForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const title = document.getElementById('title').value.trim();
+                    const developer = document.getElementById('developer').value.trim();
+                    const releaseDate = document.getElementById('releaseDate').value;
+                    const genreId = document.getElementById('genre').value;
+                    const description = document.getElementById('description').value.trim();
+                    
+                    try {
+                        const response = await fetch('/add-novel', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ title, developer, releaseDate, description, genreId })
+                        });
+                        
+                        if (response.ok) {
+                            const result = await response.text();
+                            alert(result);
+                            addNovelForm.reset();
+                            updateStats();
+                        } else {
+                            const error = await response.text();
+                            alert(`Error: ${error}`);
+                        }
+                    } catch (error) {
+                        console.error('Error adding novel:', error);
+                        alert('Failed to add novel. Please try again.');
+                    }
+                });
+            }
+
+            // Edit novel form
+            const editNovelForm = document.getElementById('edit-novel-form');
+            if (editNovelForm) {
+                document.getElementById('edit-id').addEventListener('change', async function() {
+                    const novelID = this.value;
+                    if (!novelID) return;
+                    
+                    try {
+                        const response = await fetch(`/novel/${novelID}`);
+                        if (!response.ok) throw new Error('Novel not found');
+                        
+                        const { novel } = await response.json();
+                        if (novel) {
+                            document.getElementById('edit-title').value = novel.Title;
+                            document.getElementById('edit-developer').value = novel.Developer;
+                            document.getElementById('edit-releaseDate').value = novel.ReleaseDate;
+                            document.getElementById('edit-genre').value = novel.GenreID || '';
+                            document.getElementById('edit-description').value = novel.Description;
+                        }
+                    } catch (error) {
+                        console.error('Error fetching novel:', error);
+                        alert('Failed to load novel data. Please check the ID.');
+                    }
+                });
+
+                editNovelForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('edit-id').value;
+                    const title = document.getElementById('edit-title').value.trim();
+                    const developer = document.getElementById('edit-developer').value.trim();
+                    const releaseDate = document.getElementById('edit-releaseDate').value;
+                    const genreId = document.getElementById('edit-genre').value;
+                    const description = document.getElementById('edit-description').value.trim();
+                    
+                    try {
+                        const response = await fetch('/update-novel', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ id, title, developer, releaseDate, description, genreId })
+                        });
+                        
+                        if (response.ok) {
+                            alert('Novel updated successfully');
+                            editNovelForm.reset();
+                        } else {
+                            const error = await response.text();
+                            alert(`Error: ${error}`);
+                        }
+                    } catch (error) {
+                        console.error('Error updating novel:', error);
+                        alert('Failed to update novel. Please try again.');
+                    }
+                });
+            }
+
+            // Delete novel form
+            const deleteNovelForm = document.getElementById('delete-novel-form');
+            if (deleteNovelForm) {
+                deleteNovelForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const novelId = document.getElementById('delete-id').value.trim();
+                    const resultElement = document.getElementById('delete-result');
+                    
+                    // Clear previous messages
+                    resultElement.textContent = '';
+                    resultElement.className = 'result-message';
+                    
+                    if (!novelId) {
+                        showResult(resultElement, 'Please enter a novel ID', 'error');
+                        return;
+                    }
+                    
+                    try {
+                        // First verify the novel exists
+                        const verifyResponse = await fetch(`/novel/${novelId}`);
+                        
+                        if (!verifyResponse.ok) {
+                            const error = await verifyResponse.json().catch(() => ({ error: 'Novel not found' }));
+                            throw new Error(error.error || 'Novel not found');
+                        }
+                        
+                        const novelData = await verifyResponse.json();
+                        
+                        if (!novelData.novel) {
+                            throw new Error('Novel not found');
+                        }
+                        
+                        if (!confirm(`Are you ABSOLUTELY sure you want to delete:\n\n"${novelData.novel.Title}" by ${novelData.novel.Developer}?\n\nThis will permanently delete the novel and all its reviews. ID ${novelId} will become available for reuse.`)) {
+                            return;
+                        }
+                        
+                        // Perform the deletion
+                        const deleteResponse = await fetch(`/novels/${novelId}`, {
+                            method: 'DELETE',
+                            headers: { 
+                                'Content-Type': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            credentials: 'include'
+                        });
+                        
+                        // Handle response
+                        const result = await deleteResponse.json().catch(async () => {
+                            const text = await deleteResponse.text();
+                            throw new Error(text || 'Invalid server response');
+                        });
+                        
+                        if (deleteResponse.ok) {
+                            showResult(resultElement, `Success: ${result.message}`, 'success');
+                            deleteNovelForm.reset();
+                            updateStats();
+                        } else {
+                            throw new Error(result.error || 'Delete failed');
+                        }
+                    } catch (error) {
+                        console.error('Delete error:', error);
+                        let errorMessage = error.message;
+                        
+                        // Handle HTML error pages that might slip through
+                        if (errorMessage.startsWith('<!DOCTYPE html>')) {
+                            errorMessage = 'Server error: Received invalid response';
+                        }
+                        
+                        showResult(resultElement, `Error: ${errorMessage}`, 'error');
+                    }
+                });
+            }
+
+            // Load genres function
+            async function loadGenres() {
+                try {
+                    const response = await fetch('/genres');
+                    if (!response.ok) throw new Error('Failed to fetch genres');
+                    const genres = await response.json();
+                    
+                    // Update both genre dropdowns
+                    const updateGenreDropdown = (selectId) => {
+                        const select = document.getElementById(selectId);
+                        if (select) {
+                            // Keep the first option (Select a Genre)
+                            while (select.options.length > 1) {
+                                select.remove(1);
+                            }
+                            
+                            genres.forEach(genre => {
+                                const option = document.createElement('option');
+                                option.value = genre.ID;
+                                option.textContent = genre.Name;
+                                select.appendChild(option);
+                            });
+                        }
+                    };
+                    
+                    updateGenreDropdown('genre');
+                    updateGenreDropdown('edit-genre');
+                    
+                    // Update genre list display
+                    const genreList = document.getElementById('genre-list');
+                    if (genreList) {
+                        genreList.innerHTML = genres.map(genre => `
+                            <div class="genre-item">
+                                <span>${genre.Name}</span>
+                                <button class="btn btn-icon delete-genre-btn" data-genre-id="${genre.ID}" style="color: var(--error);">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        `).join('');
+                        
+                        // Add event listeners to delete genre buttons
+                        document.querySelectorAll('.delete-genre-btn').forEach(btn => {
+                            btn.addEventListener('click', async function() {
+                                const genreId = this.getAttribute('data-genre-id');
+                                const genreName = this.parentElement.querySelector('span').textContent;
+                                
+                                if (!confirm(`Are you sure you want to delete the genre "${genreName}"? This will remove it from all novels.`)) {
+                                    return;
+                                }                                try {
+                                    const response = await fetch('/delete-genre', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ id: genreId })
+                                    });
+                                    
+                                    if (response.ok) {
+                                        alert('Genre deleted successfully');
+                                        await loadGenres();
+                                        updateStats();
+                                    } else {
+                                        const error = await response.text();
+                                        alert(`Error: ${error}`);
+                                    }
+                                } catch (error) {
+                                    console.error('Error deleting genre:', error);
+                                    alert('Failed to delete genre. Please try again.');
+                                }
+                            });
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error loading genres:', error);
+                    alert('Failed to load genres. Please try again.');
+                }
+            }
+            
+            // Update stats function
+            async function updateStats() {
+                try {
+                    // Fetch novel count
+                    const novelsResponse = await fetch('/novel-count');
+                    if (novelsResponse.ok) {
+                        const { count } = await novelsResponse.json();
+                        document.getElementById('novel-count').textContent = count;
+                    }
+                    
+                    // Fetch genre count
+                    const genresResponse = await fetch('/genre-count');
+                    if (genresResponse.ok) {
+                        const { count } = await genresResponse.json();
+                        document.getElementById('genre-count').textContent = count;
+                    }
+                } catch (error) {
+                    console.error('Error loading stats:', error);
+                }
+            }
+            
+            // Helper function to show results
+            function showResult(element, message, type) {
+                element.textContent = message;
+                element.className = `result-message ${type}`;
+                
+                // Clear success messages after 5 seconds
+                if (type === 'success') {
+                    setTimeout(() => {
+                        element.textContent = '';
+                        element.className = 'result-message';
+                    }, 5000);
+                }
+            }
+            
+            // Initial stats load
+            updateStats();
+        });
+    </script>
+</body>
+</html>

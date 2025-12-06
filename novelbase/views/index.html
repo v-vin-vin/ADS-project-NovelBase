@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovelBase - Your Visual Novel Database</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional Index-specific Styles */
+        .hero {
+            margin-bottom: var(--space-xl);
+        }
+        
+        .hero .card {
+            text-align: center;
+            padding: var(--space-xl);
+            background: linear-gradient(135deg, rgba(124, 77, 255, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+        }
+        
+        .search-section {
+            margin-top: var(--space-lg);
+        }
+        
+        .search-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+        
+        .search-input-group {
+            display: flex;
+            gap: var(--space-sm);
+        }
+        
+        .search-input-group .form-input {
+            flex: 1;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+        
+        .novel-section {
+            margin-top: var(--space-xl);
+        }
+        
+        /* UPDATED NOVEL LIST STYLES */
+        .novel-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .novel-item {
+            padding: var(--space-md);
+            background-color: var(--surface);
+            border-radius: 8px;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+
+        .novel-item:hover {
+            background-color: var(--surface-light);
+        }
+
+        .novel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .novel-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--on-surface);
+            margin-bottom: var(--space-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .novel-id {
+            font-size: 0.7rem;
+            color: var(--on-background);
+            opacity: 0.6;
+            background: var(--surface-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+        }
+
+        .novel-developer {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .novel-actions {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        .novel-details {
+            padding: var(--space-md);
+            background-color: var(--surface-light);
+            border-radius: 0 0 8px 8px;
+            margin-top: var(--space-sm);
+        }
+        
+        .reviews {
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--divider);
+        }
+        
+        .review-item {
+            margin-bottom: var(--space-md);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--divider);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .review-date {
+            color: var(--on-background);
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+        
+        .add-review-form {
+            margin-top: var(--space-lg);
+        }
+        
+        .add-review-form label {
+            display: block;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .add-review-form input,
+        .add-review-form textarea {
+            width: 100%;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .loading-novels {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-lg);
+        }
+        
+        footer {
+            margin-top: var(--space-xl);
+            padding: var(--space-lg) 0;
+            background-color: var(--surface-dark);
+            text-align: center;
+        }
+        
+        .footer-nav {
+            margin-top: var(--space-md);
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+        }
+        
+        @media (max-width: 768px) {
+            .search-input-group {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .novel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-nav {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-book-open"></i></span>
+                <h1>NovelBase</h1>
+            </div>
+            <nav class="user-nav">
+                <span id="username-display"></span>
+                <button id="logout-btn" class="btn btn-secondary" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                <a href="/login" id="login-link" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="/register" id="register-link" class="btn btn-secondary">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+                <a href="/admin" id="admin-link" class="btn btn-secondary" style="display: none;">
+                    <i class="fas fa-cog"></i> Admin Panel
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero fade-in">
+                <div class="card">
+                    <h2>Discover Your Next Favorite Visual Novel</h2>
+                    <p>Browse our extensive collection of visual novels, read reviews, and track your favorites.</p>
+                    
+                    <!-- Search Section -->
+                    <div id="search" class="search-section">
+                        <form id="search-form" class="search-form">
+                            <div class="form-group">
+                                <div class="search-input-group">
+                                    <input type="text" id="search-term" class="form-input" 
+                                           placeholder="Search by title, developer or description">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-search"></i> Search
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <select id="genre-filter" class="form-input">
+                                    <option value="">All Genres</option>
+                                </select>
+                                <button type="button" onclick="resetSearch()" class="btn btn-secondary">
+                                    <i class="fas fa-sync-alt"></i> Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Novel List -->
+            <section class="novel-section fade-in">
+                <h2>Featured Visual Novels</h2>
+                <div id="novel-list" class="novel-list">
+                    <!-- Novel items will be inserted here by JavaScript -->
+                    <div class="loading-novels">
+                        <div class="skeleton" style="height: 60px;"></div>
+                        <div class="skeleton" style="height: 60px;"></div>
+                        <div class="skeleton" style="height: 60px;"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 NovelBase. All rights reserved.</p>
+            <nav class="footer-nav">
+                <a href="http://localhost:3000/about">About</a>
+                <a href="http://localhost:3000/help">Help</a>
+                <a href="http://localhost:3000/feedback">Feedback</a>
+            </nav>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load genres
+            await loadGenres();
+            
+            // Check user session
+            await checkSession();
+
+            // Initial fetch of all novels
+            await fetchNovels();
+
+            // Search form handler
+            const searchForm = document.getElementById('search-form');
+            if (searchForm) {
+                searchForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    await performSearch();
+                });
+            }
+
+            // Reset search (show all novels)
+            window.resetSearch = function() {
+                document.getElementById('search-term').value = '';
+                document.getElementById('genre-filter').value = '';
+                fetchNovels();
+            }
+
+            // Perform search function
+            async function performSearch() {
+                const searchTerm = document.getElementById('search-term').value.trim();
+                const genreId = document.getElementById('genre-filter').value;
+                
+                // Show loading state
+                const novelList = document.getElementById('novel-list');
+                novelList.innerHTML = '<div class="loading">Searching novels...</div>';
+                
+                try {
+                    let url = '/search-novels';
+                    const params = new URLSearchParams();
+                    
+                    if (searchTerm) params.append('term', searchTerm);
+                    if (genreId) params.append('genre', genreId);
+                    
+                    if (params.toString()) {
+                        url += `?${params.toString()}`;
+                    }
+                    
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error('Failed to search novels');
+                    const novels = await response.json();
+                    
+                    if (novels.length === 0) {
+                        novelList.innerHTML = '<div class="no-results">No novels found matching your search.</div>';
+                    } else {
+                        renderNovels(novels);
+                    }
+                } catch (error) {
+                    console.error('Error searching novels:', error);
+                    novelList.innerHTML = '<div class="error">Error searching novels. Please try again.</div>';
+                }
+            }
+
+            // Fetch and display novels (initial load)
+            async function fetchNovels() {
+                try {
+                    const novelList = document.getElementById('novel-list');
+                    novelList.innerHTML = '<div class="loading">Loading novels...</div>';
+                    
+                    let url = '/novels';
+                    const genreId = document.getElementById('genre-filter').value;
+                    
+                    if (genreId) {
+                        url += `?genre=${genreId}`;
+                    }
+                    
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error('Failed to fetch novels');
+                    const novels = await response.json();
+                    
+                    if (novels.length === 0) {
+                        novelList.innerHTML = '<div class="no-results">No novels found.</div>';
+                    } else {
+                        renderNovels(novels);
+                    }
+                } catch (error) {
+                    console.error('Error fetching novels:', error);
+                    document.getElementById('novel-list').innerHTML = '<div class="error">Error loading novels. Please try again.</div>';
+                }
+            }
+
+            // Render novels to the page (UPDATED TO SHOW ID)
+            function renderNovels(novels) {
+                const novelList = document.getElementById('novel-list');
+                if (novelList) {
+                    novelList.innerHTML = novels.map(novel => `
+                        <div class="novel-item" data-id="${novel.ID}">
+                            <div class="novel-header">
+                                <div>
+                                    <h3 class="novel-title">
+                                        ${novel.Title}
+                                        <span class="novel-id">ID: ${novel.ID}</span>
+                                    </h3>
+                                    <p class="novel-developer">${novel.Developer}</p>
+                                </div>
+                                <div class="novel-actions">
+                                    ${novel.AvgRating ? `
+                                    <span class="rating">
+                                        <i class="fas fa-star"></i> ${novel.AvgRating.toFixed(1)}
+                                    </span>
+                                    ` : ''}
+                                    <button onclick="toggleNovelDetails(${novel.ID})" class="btn btn-secondary">
+                                        <i class="fas fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="details-${novel.ID}" class="novel-details" style="display: none;">
+                                ${novel.GenreName ? `<p><strong>Genre:</strong> ${novel.GenreName}</p>` : ''}
+                                <p><strong>Release Date:</strong> ${novel.ReleaseDate}</p>
+                                <p><strong>Description:</strong> ${novel.Description}</p>
+                                <button onclick="toggleReviews(${novel.ID})" class="btn btn-secondary">
+                                    <i class="fas fa-comments"></i> View Reviews
+                                </button>
+                                <div id="reviews-${novel.ID}" class="reviews" style="display: none;">
+                                    <h4>Reviews</h4>
+                                    <ul id="review-list-${novel.ID}"></ul>
+                                    ${document.getElementById('username-display').textContent ? `
+                                    <div class="add-review-form">
+                                        <h4>Add Your Review</h4>
+                                        <form data-novel-id="${novel.ID}">
+                                            <div class="form-group">
+                                                <label for="rating-${novel.ID}" class="form-label">Rating (1-5):</label>
+                                                <input type="number" id="rating-${novel.ID}" class="form-input" min="1" max="5" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="comment-${novel.ID}" class="form-label">Comment:</label>
+                                                <textarea id="comment-${novel.ID}" class="form-input" rows="3" required 
+                                                        placeholder="Share your thoughts..." minlength="10" maxlength="500"></textarea>
+                                            </div>
+                                            <div class="form-actions">
+                                                <button type="submit" class="btn btn-primary">Submit Review</button>
+                                            </div>
+                                            <div id="review-error-${novel.ID}" class="error-message" style="display: none;"></div>
+                                        </form>
+                                    </div>
+                                    ` : `
+                                    <div class="login-prompt">
+                                        <p>You need to <a href="/login">login</a> to write a review.</p>
+                                    </div>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    setupReviewForms();
+                }
+            }
+
+            // Toggle novel details
+            window.toggleNovelDetails = function(novelID) {
+                const detailsSection = document.getElementById(`details-${novelID}`);
+                if (detailsSection) {
+                    detailsSection.style.display = detailsSection.style.display === 'none' ? 'block' : 'none';
+                }
+            }
+
+            // Toggle reviews visibility
+            window.toggleReviews = function(novelID) {
+                const reviewsSection = document.getElementById(`reviews-${novelID}`);
+                if (reviewsSection) {
+                    reviewsSection.style.display = reviewsSection.style.display === 'none' ? 'block' : 'none';
+                    if (reviewsSection.style.display === 'block') {
+                        fetchReviews(novelID);
+                    }
+                }
+            }
+
+            // Fetch reviews for a specific novel
+            async function fetchReviews(novelID) {
+                try {
+                    const response = await fetch(`/novel/${novelID}`);
+                    if (!response.ok) throw new Error('Failed to fetch reviews');
+                    const { novel, reviews } = await response.json();
+                    const reviewList = document.getElementById(`review-list-${novelID}`);
+                    if (reviewList) {
+                        reviewList.innerHTML = reviews.map(review => `
+                            <li class="review-item">
+                                <div class="review-header">
+                                    <strong>${review.UserName}</strong>
+                                    <span class="rating">${'★'.repeat(review.Rating)}${'☆'.repeat(5 - review.Rating)}</span>
+                                </div>
+                                <p class="review-comment">${review.Comment}</p>
+                                <small class="review-date">${new Date(review.CreatedAt).toLocaleString()}</small>
+                            </li>
+                        `).join('');
+                    }
+                } catch (error) {
+                    console.error('Error fetching reviews:', error);
+                }
+            }
+
+            // Setup review forms
+            function setupReviewForms() {
+                const reviewForms = document.querySelectorAll('.add-review-form form');
+                reviewForms.forEach(form => {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const novelID = form.getAttribute('data-novel-id');
+                        const errorElement = document.getElementById(`review-error-${novelID}`);
+                        errorElement.style.display = 'none';
+                        
+                        const rating = document.getElementById(`rating-${novelID}`).value;
+                        const comment = document.getElementById(`comment-${novelID}`).value.trim();
+                        
+                        try {
+                            const response = await fetch('/add-review', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ novelID, rating, comment })
+                            });
+                            
+                            const data = await response.json();
+                            
+                            if (!response.ok) {
+                                throw new Error(data.error || 'Failed to submit review');
+                            }
+                            
+                            // Refresh reviews after successful submission
+                            fetchReviews(novelID);
+                            form.reset();
+                        } catch (error) {
+                            errorElement.textContent = error.message;
+                            errorElement.style.display = 'block';
+                        }
+                    });
+                });
+            }
+
+            // Add genre loading function
+            async function loadGenres() {
+                try {
+                    const response = await fetch('/genres');
+                    if (!response.ok) throw new Error('Failed to fetch genres');
+                    const genres = await response.json();
+                    const genreFilter = document.getElementById('genre-filter');
+                    
+                    while (genreFilter.options.length > 1) {
+                        genreFilter.remove(1);
+                    }
+                    
+                    genres.forEach(genre => {
+                        const option = document.createElement('option');
+                        option.value = genre.ID;
+                        option.textContent = genre.Name;
+                        genreFilter.appendChild(option);
+                    });
+                } catch (error) {
+                    console.error('Error loading genres:', error);
+                }
+            }
+
+            // Add session checking function
+            async function checkSession() {
+                try {
+                    const response = await fetch('/check-session');
+                    if (response.ok) {
+                        const user = await response.json();
+                        if (user) {
+                            document.getElementById('username-display').textContent = `Welcome, ${user.username}`;
+                            document.getElementById('logout-btn').style.display = 'inline';
+                            document.getElementById('login-link').style.display = 'none';
+                            document.getElementById('register-link').style.display = 'none';
+                            if (user.role === 'admin') {
+                                document.getElementById('admin-link').style.display = 'inline';
+                            }
+                        } else {
+                            document.getElementById('username-display').textContent = '';
+                            document.getElementById('logout-btn').style.display = 'none';
+                            document.getElementById('login-link').style.display = 'inline';
+                            document.getElementById('register-link').style.display = 'inline';
+                            document.getElementById('admin-link').style.display = 'none';
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error checking session:', error);
+                }
+            }
+
+            // Add logout functionality
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/logout', { method: 'POST' });
+                    if (response.ok) {
+                        window.location.reload();
+                    }
+                } catch (error) {
+                    console.error('Error logging out:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

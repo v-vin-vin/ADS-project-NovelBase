@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - NovelBase</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .about-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--space-xl) var(--space-md);
+        }
+        
+        .about-hero {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            padding: var(--space-xl);
+            background: linear-gradient(135deg, rgba(124, 77, 255, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+            border-radius: 12px;
+        }
+        
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            color: var(--on-background);
+            opacity: 0.9;
+        }
+        
+        .about-section {
+            background-color: var(--surface);
+            padding: var(--space-xl);
+            border-radius: 12px;
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .about-section h2 {
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+        
+        .about-section p {
+            line-height: 1.8;
+            margin-bottom: var(--space-md);
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+        
+        .feature-item {
+            background-color: var(--surface-light);
+            padding: var(--space-md);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .feature-item h4 {
+            color: var(--primary-light);
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+        
+        .tech-badge {
+            background-color: var(--surface-light);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--divider);
+        }
+        
+        .team-section {
+            text-align: center;
+        }
+        
+        .version-info {
+            background-color: var(--surface-dark);
+            padding: var(--space-md);
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            margin-top: var(--space-md);
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: var(--space-md);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--on-primary);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-sm) var(--space-lg);
+            background-color: var(--primary);
+            color: var(--on-primary);
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all var(--transition-normal);
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-book-open"></i></span>
+                <h1>NovelBase</h1>
+            </div>
+            <nav class="user-nav">
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="/help" class="btn btn-secondary">
+                    <i class="fas fa-question-circle"></i> Help
+                </a>
+                <a href="/feedback" class="btn btn-secondary">
+                    <i class="fas fa-comment"></i> Feedback
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="about-container">
+        <!-- Hero Section -->
+        <div class="about-hero">
+            <h1>About NovelBase</h1>
+            <p>Your Advanced Visual Novel Database Management System</p>
+        </div>
+
+        <!-- Mission Section -->
+        <div class="about-section">
+            <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+            <p>
+                NovelBase is designed to provide visual novel enthusiasts with a comprehensive, secure, and efficient platform 
+                to discover, track, and review their favorite visual novels. Built with advanced database management principles, 
+                our system ensures data integrity, optimal performance, and enterprise-level security.
+            </p>
+            <p>
+                We believe in the power of community-driven content and aim to create a space where fans can share their 
+                experiences, discover new titles, and contribute to the growing visual novel community.
+            </p>
+        </div>
+
+        <!-- Features Section -->
+        <div class="about-section">
+            <h2><i class="fas fa-star"></i> Key Features</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4><span class="feature-icon">🔒</span> Secure Authentication</h4>
+                    <p>Military-grade bcrypt password encryption with role-based access control</p>
+                </div>
+                <div class="feature-item">
+                    <h4><span class="feature-icon">⚡</span> Optimized Performance</h4>
+                    <p>B-tree indexes and query optimization for lightning-fast searches</p>
+                </div>
+                <div class="feature-item">
+                    <h4><span class="feature-icon">📊</span> Real-Time Analytics</h4>
+                    <p>Database views and aggregate functions for instant insights</p>
+                </div>
+                <div class="feature-item">
+                    <h4><span class="feature-icon">🛡️</span> Data Integrity</h4>
+                    <p>Foreign key constraints and ACID transactions maintain consistency</p>
+                </div>
+                <div class="feature-item">
+                    <h4><span class="feature-icon">📝</span> Audit Trail</h4>
+                    <p>Complete logging of all database modifications for accountability</p>
+                </div>
+                <div class="feature-item">
+                    <h4><span class="feature-icon">🔍</span> Advanced Search</h4>
+                    <p>Multi-column full-text search with genre filtering</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Section -->
+        <div class="about-section">
+            <h2><i class="fas fa-code"></i> Technology Stack</h2>
+            <p>Built with modern web technologies and advanced database management principles:</p>
+            
+            <div class="tech-stack">
+                <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
+                <span class="tech-badge"><i class="fas fa-server"></i> Express.js</span>
+                <span class="tech-badge"><i class="fas fa-database"></i> SQLite3</span>
+                <span class="tech-badge"><i class="fas fa-lock"></i> Bcrypt</span>
+                <span class="tech-badge"><i class="fab fa-html5"></i> HTML5</span>
+                <span class="tech-badge"><i class="fab fa-css3-alt"></i> CSS3</span>
+                <span class="tech-badge"><i class="fab fa-js"></i> JavaScript</span>
+            </div>
+            
+            <div class="version-info">
+                <strong>System Information</strong><br>
+                Version: 1.0.0<br>
+                Database: SQLite 3.x<br>
+                Node.js: 14.x or higher<br>
+                Architecture: MVC Pattern<br>
+                Last Updated: December 2024
+            </div>
+        </div>
+
+        <!-- Database Features Section -->
+        <div class="about-section">
+            <h2><i class="fas fa-database"></i> Advanced Database Features</h2>
+            <p>NovelBase implements enterprise-level database management features:</p>
+            
+            <ul style="line-height: 2;">
+                <li><strong>Normalized Schema (3NF):</strong> Eliminates data redundancy and ensures consistency</li>
+                <li><strong>Foreign Key Constraints:</strong> Maintains referential integrity with CASCADE operations</li>
+                <li><strong>Database Triggers:</strong> Automatic ID reuse and status updates</li>
+                <li><strong>Stored Procedures:</strong> Complex operations encapsulated for reusability</li>
+                <li><strong>Database Views:</strong> Pre-computed queries for optimal performance</li>
+                <li><strong>Transaction Management:</strong> ACID properties ensure data consistency</li>
+                <li><strong>Connection Pooling:</strong> Efficient database connection management</li>
+                <li><strong>Query Optimization:</strong> Strategic indexes on frequently accessed columns</li>
+                <li><strong>Audit Logging:</strong> Complete trail of all database modifications</li>
+                <li><strong>Data Validation:</strong> CHECK constraints ensure data quality</li>
+            </ul>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="about-section">
+            <h2><i class="fas fa-chart-line"></i> System Statistics</h2>
+            <div class="stat-grid" id="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-novels">--</span>
+                    <span class="stat-label">Visual Novels</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-genres">--</span>
+                    <span class="stat-label">Genres</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-users">--</span>
+                    <span class="stat-label">Users</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-reviews">--</span>
+                    <span class="stat-label">Reviews</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="about-section team-section">
+            <h2><i class="fas fa-users"></i> Development Team</h2>
+            <p>
+                NovelBase is developed as part of the IT 313: Advanced Database Systems course project. 
+                Our team is committed to implementing best practices in database design, security, and performance optimization.
+            </p>
+            
+            <div style="margin-top: var(--space-lg); padding: var(--space-md); background-color: var(--surface-light); border-radius: 8px;">
+                <h3 style="color: var(--primary); margin-bottom: var(--space-sm);">Project Information</h3>
+                <p><strong>Course:</strong> IT 313 - Advanced Database Systems</p>
+                <p><strong>Institution:</strong> Eastern Visayas State University</p>
+                <p><strong>Academic Year:</strong> 2025-2026</p>
+                <p><strong>Project Type:</strong> Final Project</p>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="about-section" style="text-align: center;">
+            <h2><i class="fas fa-envelope"></i> Get in Touch</h2>
+            <p>Have questions, suggestions, or feedback? We'd love to hear from you!</p>
+            
+            <div class="contact-links">
+                <a href="/feedback" class="contact-btn">
+                    <i class="fas fa-comment-dots"></i> Send Feedback
+                </a>
+                <a href="/help" class="contact-btn">
+                    <i class="fas fa-question-circle"></i> View Documentation
+                </a>
+            </div>
+        </div>
+
+        <!-- License Section -->
+        <div class="about-section" style="text-align: center; font-size: 0.9rem; color: var(--on-background); opacity: 0.8;">
+            <p>
+                <strong>© 2025 NovelBase</strong><br>
+                Advanced Database Management System<br>
+                Built with ❤️ for Visual Novel Enthusiasts
+            </p>
+        </div>
+    </main>
+
+    <footer style="margin-top: var(--space-xl); padding: var(--space-lg) 0; background-color: var(--surface-dark); text-align: center;">
+        <div class="container">
+            <p>&copy; 2025 NovelBase. All rights reserved.</p>
+            <p style="margin-top: var(--space-sm);">
+                <a href="/about">About</a> | 
+                <a href="/help">Help</a> | 
+                <a href="/feedback">Feedback</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Load statistics
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/stats');
+                if (response.ok) {
+                    const stats = await response.json();
+                    
+                    // Animate numbers
+                    animateValue('stat-novels', 0, stats.novels || 0, 1000);
+                    animateValue('stat-genres', 0, stats.genres || 0, 1000);
+                    animateValue('stat-users', 0, stats.users || 0, 1000);
+                    animateValue('stat-reviews', 0, stats.reviews || 0, 1000);
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        });
+
+        function animateValue(id, start, end, duration) {
+            const element = document.getElementById(id);
+            if (!element) return;
+            
+            const range = end - start;
+            const increment = range / (duration / 16); // 60fps
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 16);
+        }
+    </script>
+</body>
+</html>

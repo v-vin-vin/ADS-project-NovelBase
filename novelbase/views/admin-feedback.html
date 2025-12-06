@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Management - Admin Panel</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .feedback-management {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-xl) var(--space-md);
+        }
+
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .feedback-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: var(--space-lg);
+            border-radius: 12px;
+            color: var(--on-primary);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: var(--space-xs);
+        }
+
+        .filter-section {
+            background-color: var(--surface);
+            padding: var(--space-lg);
+            border-radius: 12px;
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: 8px;
+            border: 2px solid var(--divider);
+            background-color: var(--surface-light);
+            color: var(--on-surface);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .filter-btn.active {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: var(--on-primary);
+        }
+
+        .feedback-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .feedback-item {
+            background-color: var(--surface);
+            border-radius: 12px;
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--divider);
+            transition: all var(--transition-fast);
+        }
+
+        .feedback-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+        }
+
+        .feedback-item.pending {
+            border-left-color: #ffc107;
+        }
+
+        .feedback-item.reviewed {
+            border-left-color: var(--secondary);
+        }
+
+        .feedback-item.resolved {
+            border-left-color: #4caf50;
+        }
+
+        .feedback-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-md);
+        }
+
+        .feedback-type-badge {
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .badge-bug {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        .badge-feature {
+            background-color: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+
+        .badge-improvement {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .badge-other {
+            background-color: rgba(158, 158, 158, 0.2);
+            color: #9e9e9e;
+        }
+
+        .feedback-meta {
+            display: flex;
+            gap: var(--space-md);
+            font-size: 0.85rem;
+            color: var(--on-background);
+            opacity: 0.7;
+            margin-bottom: var(--space-sm);
+        }
+
+        .feedback-subject {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--on-surface);
+            margin-bottom: var(--space-sm);
+        }
+
+        .feedback-message {
+            color: var(--on-background);
+            line-height: 1.6;
+            margin-bottom: var(--space-md);
+            padding: var(--space-md);
+            background-color: var(--surface-light);
+            border-radius: 8px;
+        }
+
+        .feedback-actions {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .status-select {
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 6px;
+            border: 1px solid var(--divider);
+            background-color: var(--surface-light);
+            color: var(--on-surface);
+            font-family: var(--font-main);
+            cursor: pointer;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-xl);
+            color: var(--on-background);
+            opacity: 0.6;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .loading {
+            text-align: center;
+            padding: var(--space-xl);
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .feedback-header {
+                flex-direction: column;
+                gap: var(--space-md);
+                align-items: flex-start;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1>Feedback Management</h1>
+            <div class="user-nav">
+                <a href="/admin" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Admin
+                </a>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="feedback-management">
+        <!-- Statistics -->
+        <div class="feedback-stats">
+            <div class="stat-card" style="background: linear-gradient(135deg, #ffc107, #ff9800);">
+                <span class="stat-number" id="stat-pending">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #00e5ff, #00bcd4);">
+                <span class="stat-number" id="stat-reviewed">0</span>
+                <span class="stat-label">Reviewed</span>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #4caf50, #388e3c);">
+                <span class="stat-number" id="stat-resolved">0</span>
+                <span class="stat-label">Resolved</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="stat-total">0</span>
+                <span class="stat-label">Total Feedback</span>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-section">
+            <h3 style="margin-bottom: var(--space-md);">Filter by Status</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-status="all">
+                    All Feedback
+                </button>
+                <button class="filter-btn" data-status="pending">
+                    ⏳ Pending
+                </button>
+                <button class="filter-btn" data-status="reviewed">
+                    👀 Reviewed
+                </button>
+                <button class="filter-btn" data-status="resolved">
+                    ✅ Resolved
+                </button>
+            </div>
+        </div>
+
+        <!-- Feedback List -->
+        <div id="feedback-container">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i>
+                <p>Loading feedback...</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFeedback();
+            setupFilters();
+            setupLogout();
+        });
+
+        // Setup filter buttons
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.status;
+                    loadFeedback();
+                });
+            });
+        }
+
+        // Load feedback from server
+        async function loadFeedback() {
+            const container = document.getElementById('feedback-container');
+            container.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i><p>Loading feedback...</p></div>';
+
+            try {
+                const response = await fetch(`/admin/feedback?status=${currentFilter}`);
+                if (!response.ok) throw new Error('Failed to fetch feedback');
+                
+                const feedbackList = await response.json();
+                
+                // Update statistics
+                updateStats(feedbackList);
+                
+                // Render feedback
+                if (feedbackList.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <h3>No feedback found</h3>
+                            <p>There's no feedback matching your current filter.</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="feedback-list">
+                            ${feedbackList.map(feedback => renderFeedback(feedback)).join('')}
+                        </div>
+                    `;
+                    
+                    // Setup status change handlers
+                    setupStatusHandlers();
+                }
+            } catch (error) {
+                console.error('Error loading feedback:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">❌</div>
+                        <h3>Error loading feedback</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Render single feedback item
+        function renderFeedback(feedback) {
+            const date = new Date(feedback.CreatedAt).toLocaleString();
+            const typeBadgeClass = `badge-${feedback.FeedbackType}`;
+            
+            return `
+                <div class="feedback-item ${feedback.Status}">
+                    <div class="feedback-header-row">
+                        <span class="feedback-type-badge ${typeBadgeClass}">
+                            ${getTypeIcon(feedback.FeedbackType)} ${feedback.FeedbackType}
+                        </span>
+                        <select class="status-select" data-id="${feedback.ID}" data-current="${feedback.Status}">
+                            <option value="pending" ${feedback.Status === 'pending' ? 'selected' : ''}>Pending</option>
+                            <option value="reviewed" ${feedback.Status === 'reviewed' ? 'selected' : ''}>Reviewed</option>
+                            <option value="resolved" ${feedback.Status === 'resolved' ? 'selected' : ''}>Resolved</option>
+                        </select>
+                    </div>
+                    
+                    <div class="feedback-meta">
+                        <span><i class="fas fa-user"></i> ${feedback.Username}</span>
+                        ${feedback.Email ? `<span><i class="fas fa-envelope"></i> ${feedback.Email}</span>` : ''}
+                        <span><i class="fas fa-clock"></i> ${date}</span>
+                    </div>
+                    
+                    <div class="feedback-subject">
+                        ${feedback.Subject}
+                    </div>
+                    
+                    <div class="feedback-message">
+                        ${feedback.Message}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Get icon for feedback type
+        function getTypeIcon(type) {
+            const icons = {
+                bug: '🐛',
+                feature: '💡',
+                improvement: '⚡',
+                other: '💬'
+            };
+            return icons[type] || '💬';
+        }
+
+        // Update statistics
+        function updateStats(feedbackList) {
+            const stats = {
+                pending: 0,
+                reviewed: 0,
+                resolved: 0,
+                total: feedbackList.length
+            };
+
+            feedbackList.forEach(feedback => {
+                stats[feedback.Status]++;
+            });
+
+            document.getElementById('stat-pending').textContent = stats.pending;
+            document.getElementById('stat-reviewed').textContent = stats.reviewed;
+            document.getElementById('stat-resolved').textContent = stats.resolved;
+            document.getElementById('stat-total').textContent = stats.total;
+        }
+
+        // Setup status change handlers
+        function setupStatusHandlers() {
+            const selects = document.querySelectorAll('.status-select');
+            selects.forEach(select => {
+                select.addEventListener('change', async (e) => {
+                    const id = e.target.dataset.id;
+                    const newStatus = e.target.value;
+                    const oldStatus = e.target.dataset.current;
+
+                    try {
+                        const response = await fetch('/admin/feedback/update-status', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ id, status: newStatus })
+                        });
+
+                        if (!response.ok) throw new Error('Failed to update status');
+
+                        // Update current status
+                        e.target.dataset.current = newStatus;
+                        
+                        // Update the item's class
+                        const item = e.target.closest('.feedback-item');
+                        item.classList.remove('pending', 'reviewed', 'resolved');
+                        item.classList.add(newStatus);
+
+                        // Reload to update stats
+                        loadFeedback();
+                    } catch (error) {
+                        console.error('Error updating status:', error);
+                        alert('Failed to update status. Please try again.');
+                        e.target.value = oldStatus;
+                    }
+                });
+            });
+        }
+
+        // Logout
+        function setupLogout() {
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/logout', { method: 'POST' });
+                    if (response.ok) {
+                        window.location.href = '/';
+                    }
+                } catch (error) {
+                    console.error('Error logging out:', error);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

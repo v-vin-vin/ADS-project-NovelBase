@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NovelBase</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional login-specific styles */
+        .login-container {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--background);
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                              url('/images/visual-novel-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .login-card {
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            padding: var(--space-xl);
+            background-color: rgba(31, 31, 31, 0.9);
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--divider);
+            backdrop-filter: blur(5px);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .login-header h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .login-header p {
+            color: var(--on-background);
+            margin: 0;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .login-tabs {
+            display: flex;
+            margin-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--divider);
+        }
+        
+        .login-tabs .tab-btn {
+            flex: 1;
+            padding: var(--space-sm);
+            background: none;
+            border: none;
+            color: var(--on-background);
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: all var(--transition-normal);
+        }
+        
+        .login-tabs .tab-btn.active {
+            color: var(--primary);
+        }
+        
+        .login-tabs .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .login-form {
+            display: none;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+        
+        .login-form.active {
+            display: flex;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 0;
+        }
+        
+        .login-form .form-label {
+            color: var(--primary-light);
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: var(--space-md);
+            background-color: var(--primary);
+            color: var(--on-primary);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+        
+        .login-button:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+        }
+        
+        .login-button.admin {
+            background-color: var(--secondary);
+            color: var(--on-secondary);
+        }
+        
+        .login-button.admin:hover {
+            background-color: #03dac6;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: var(--space-lg);
+            color: var(--on-background);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .login-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+        
+        .login-footer a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        .forgot-password {
+            display: block;
+            text-align: right;
+            margin-top: var(--space-xs);
+            font-size: 0.85rem;
+            color: var(--on-background);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        .forgot-password:hover {
+            color: var(--primary);
+        }
+        
+        .error-message {
+            color: var(--error);
+            background-color: rgba(255, 68, 68, 0.1);
+            padding: var(--space-md);
+            border-radius: 8px;
+            margin-top: var(--space-md);
+            font-size: 0.9rem;
+            animation: fadeIn var(--transition-normal) forwards;
+            border-left: 3px solid var(--error);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: var(--space-lg) var(--space-md);
+                margin: var(--space-md);
+            }
+            
+            .login-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .login-tabs {
+                flex-direction: column;
+                border-bottom: none;
+            }
+            
+            .login-tabs .tab-btn {
+                border-bottom: 1px solid var(--divider);
+            }
+            
+            .login-tabs .tab-btn.active::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Header Section -->
+            <div class="login-header">
+                <h1>Welcome to NovelBase</h1>
+                <p>Your ultimate visual novel database</p>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <div class="login-tabs">
+                <button class="tab-btn active" data-tab="user">User Login</button>
+                <button class="tab-btn" data-tab="admin">Admin Login</button>
+            </div>
+            
+            <!-- User Login Form -->
+            <form id="user-login-form" class="login-form active">
+                <div class="form-group">
+                    <label for="user-username" class="form-label">Username</label>
+                    <input type="text" id="user-username" class="form-input" required 
+                           placeholder="Enter your username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-password" class="form-label">Password</label>
+                    <input type="password" id="user-password" class="form-input" required
+                           placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="login-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    Login as User
+                </button>
+                
+                <div id="user-login-error" class="error-message" style="display: none;"></div>
+            </form>
+            
+            <!-- Admin Login Form -->
+            <form id="admin-login-form" class="login-form">
+                <div class="form-group">
+                    <label for="admin-username" class="form-label">Username</label>
+                    <input type="text" id="admin-username" class="form-input" required 
+                           placeholder="Enter admin username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-password" class="form-label">Password</label>
+                    <input type="password" id="admin-password" class="form-input" required
+                           placeholder="Enter admin password">
+                </div>
+                
+                <button type="submit" class="login-button admin">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Login as Admin
+                </button>
+                
+                <div id="admin-login-error" class="error-message" style="display: none;"></div>
+            </form>
+            
+            <!-- Footer Links -->
+            <div class="login-footer">
+                Don't have an account? <a href="/register">Create one</a>
+                <br>
+                <a href="/">Back to homepage</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tab switching functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active tab button
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Show corresponding form
+                    document.querySelectorAll('.login-form').forEach(form => {
+                        form.classList.remove('active');
+                    });
+                    document.getElementById(`${btn.dataset.tab}-login-form`).classList.add('active');
+                });
+            });
+
+            // User login form submission
+            document.getElementById('user-login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await handleLogin('user');
+            });
+
+            // Admin login form submission
+            document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await handleLogin('admin');
+            });
+
+            // Shared login handler function
+            async function handleLogin(loginType) {
+                const prefix = loginType === 'admin' ? 'admin-' : 'user-';
+                const username = document.getElementById(`${prefix}username`).value.trim();
+                const password = document.getElementById(`${prefix}password`).value;
+                const errorElement = document.getElementById(`${prefix}login-error`);
+                
+                // Clear previous errors
+                errorElement.style.display = 'none';
+                
+                // Basic client-side validation
+                if (!username || !password) {
+                    showError(errorElement, 'Please fill in all fields');
+                    return;
+                }
+
+                try {
+                    // Show loading state
+                    const submitBtn = document.querySelector(`#${prefix}login-form .login-button`);
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+                        </svg>
+                        Authenticating...
+                    `;
+                    submitBtn.disabled = true;
+
+                    const response = await fetch('/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            username, 
+                            password, 
+                            isAdmin: loginType === 'admin' 
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Login failed. Please try again.');
+                    }
+                    
+                    // Redirect on success
+                    window.location.href = data.redirect || '/';
+                } catch (error) {
+                    showError(errorElement, error.message);
+                } finally {
+                    // Reset button state
+                    const submitBtn = document.querySelector(`#${prefix}login-form .login-button`);
+                    if (submitBtn) {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }
+                }
+            }
+
+            // Helper function to display errors
+            function showError(element, message) {
+                element.textContent = message;
+                element.style.display = 'block';
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // Focus the first input field when tab changes
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setTimeout(() => {
+                        const activeForm = document.querySelector('.login-form.active');
+                        const firstInput = activeForm.querySelector('input');
+                        if (firstInput) firstInput.focus();
+                    }, 10);
+                });
+            });
+
+            // Initialize by focusing the first input
+            document.getElementById('user-username').focus();
+        });
+    </script>
+</body>
+</html>

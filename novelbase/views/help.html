@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & User Manual - NovelBase</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .help-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--space-xl) var(--space-md);
+        }
+        
+        .help-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .help-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--space-xl);
+        }
+        
+        .help-sidebar {
+            position: sticky;
+            top: var(--space-xl);
+            height: fit-content;
+        }
+        
+        .help-nav {
+            background-color: var(--surface);
+            border-radius: 12px;
+            padding: var(--space-md);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .help-nav h3 {
+            font-size: 1.1rem;
+            margin-bottom: var(--space-md);
+        }
+        
+        .help-nav ul {
+            list-style: none;
+        }
+        
+        .help-nav li {
+            margin-bottom: var(--space-xs);
+        }
+        
+        .help-nav a {
+            display: block;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 6px;
+            transition: all var(--transition-fast);
+        }
+        
+        .help-nav a:hover {
+            background-color: var(--surface-light);
+        }
+        
+        .help-nav a.active {
+            background-color: var(--primary);
+            color: var(--on-primary);
+        }
+        
+        .help-main {
+            background-color: var(--surface);
+            border-radius: 12px;
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .help-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .help-section.active {
+            display: block;
+        }
+        
+        .help-section h2 {
+            color: var(--primary);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-sm);
+            border-bottom: 2px solid var(--divider);
+        }
+        
+        .help-section h3 {
+            color: var(--on-surface);
+            margin-top: var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+        
+        .help-section p {
+            line-height: 1.8;
+            margin-bottom: var(--space-md);
+        }
+        
+        .help-section ul, .help-section ol {
+            margin-left: var(--space-lg);
+            margin-bottom: var(--space-md);
+            line-height: 1.8;
+        }
+        
+        .help-section li {
+            margin-bottom: var(--space-xs);
+        }
+        
+        .info-box {
+            background-color: rgba(124, 77, 255, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: var(--space-md);
+            margin: var(--space-md) 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-box {
+            background-color: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: var(--space-md);
+            margin: var(--space-md) 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .code-block {
+            background-color: var(--surface-dark);
+            padding: var(--space-md);
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: var(--space-md) 0;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin: var(--space-md) 0;
+        }
+        
+        .feature-card {
+            background-color: var(--surface-light);
+            padding: var(--space-md);
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: var(--space-sm);
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .help-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .help-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-book-open"></i></span>
+                <h1>NovelBase</h1>
+            </div>
+            <nav class="user-nav">
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="/feedback" class="btn btn-secondary">
+                    <i class="fas fa-comment"></i> Feedback
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="help-container">
+        <div class="help-header">
+            <h1>Help & User Manual</h1>
+            <p>Everything you need to know about using NovelBase</p>
+        </div>
+
+        <div class="help-content">
+            <aside class="help-sidebar">
+                <nav class="help-nav">
+                    <h3>Quick Navigation</h3>
+                    <ul>
+                        <li><a href="#getting-started" class="help-nav-link active">Getting Started</a></li>
+                        <li><a href="#user-guide" class="help-nav-link">User Guide</a></li>
+                        <li><a href="#admin-guide" class="help-nav-link">Admin Guide</a></li>
+                        <li><a href="#features" class="help-nav-link">Features</a></li>
+                        <li><a href="#security" class="help-nav-link">Security</a></li>
+                        <li><a href="#faq" class="help-nav-link">FAQ</a></li>
+                        <li><a href="#troubleshooting" class="help-nav-link">Troubleshooting</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <div class="help-main">
+                <!-- Getting Started -->
+                <section id="getting-started" class="help-section active">
+                    <h2>Getting Started</h2>
+                    
+                    <h3>Welcome to NovelBase!</h3>
+                    <p>NovelBase is an advanced visual novel database management system that helps you discover, track, and review visual novels. Whether you're a casual reader or an admin managing the catalog, this guide will help you get started.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-search"></i></div>
+                            <h4>Search & Browse</h4>
+                            <p>Find visual novels by title, developer, or genre</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-star"></i></div>
+                            <h4>Rate & Review</h4>
+                            <p>Share your opinions with the community</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                            <h4>Secure Access</h4>
+                            <p>Role-based permissions and encrypted data</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+                            <h4>Analytics</h4>
+                            <p>View trends and popular titles</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Creating an Account</h3>
+                    <ol>
+                        <li>Click the "Register" button in the navigation menu</li>
+                        <li>Choose a username (3-20 characters, letters and numbers only)</li>
+                        <li>Create a secure password (minimum 6 characters)</li>
+                        <li>Click "Register" to create your account</li>
+                    </ol>
+                    
+                    <div class="info-box">
+                        <strong><i class="fas fa-info-circle"></i> Note:</strong> Your password is encrypted using bcrypt for maximum security.
+                    </div>
+                </section>
+
+                <!-- User Guide -->
+                <section id="user-guide" class="help-section">
+                    <h2>User Guide</h2>
+                    
+                    <h3>Browsing Visual Novels</h3>
+                    <p>The homepage displays all available visual novels in the database. You can:</p>
+                    <ul>
+                        <li><strong>Search:</strong> Use the search bar to find novels by title, developer, or description</li>
+                        <li><strong>Filter by Genre:</strong> Select a genre from the dropdown menu</li>
+                        <li><strong>View Details:</strong> Click the "Details" button to see full information</li>
+                    </ul>
+                    
+                    <h3>Writing Reviews</h3>
+                    <ol>
+                        <li>Log in to your account</li>
+                        <li>Navigate to a visual novel and click "View Details"</li>
+                        <li>Click "View Reviews" to expand the reviews section</li>
+                        <li>Fill out the review form:
+                            <ul>
+                                <li><strong>Rating:</strong> 1-5 stars</li>
+                                <li><strong>Comment:</strong> 10-500 characters</li>
+                            </ul>
+                        </li>
+                        <li>Click "Submit Review"</li>
+                    </ol>
+                    
+                    <div class="warning-box">
+                        <strong><i class="fas fa-exclamation-triangle"></i> Important:</strong> You can only submit one review per visual novel. Choose your rating carefully!
+                    </div>
+                    
+                    <h3>Managing Your Account</h3>
+                    <ul>
+                        <li><strong>View Profile:</strong> Your username is displayed in the header when logged in</li>
+                        <li><strong>Logout:</strong> Click the "Logout" button to end your session</li>
+                        <li><strong>Password Security:</strong> Always use a strong, unique password</li>
+                    </ul>
+                </section>
+
+                <!-- Admin Guide -->
+                <section id="admin-guide" class="help-section">
+                    <h2>Admin Guide</h2>
+                    
+                    <div class="info-box">
+                        <strong><i class="fas fa-user-shield"></i> Admin Access:</strong> Use the "Admin Login" tab on the login page with your admin credentials.
+                    </div>
+                    
+                    <h3>Managing Genres</h3>
+                    <p>Genres categorize visual novels for easier browsing:</p>
+                    <ul>
+                        <li><strong>Add Genre:</strong> Enter a genre name and click "Add Genre"</li>
+                        <li><strong>Delete Genre:</strong> Click the "×" button next to a genre (only if no novels use it)</li>
+                    </ul>
+                    
+                    <h3>Managing Visual Novels</h3>
+                    
+                    <h4>Adding a New Novel</h4>
+                    <ol>
+                        <li>Navigate to the "Add Novel" tab in the admin panel</li>
+                        <li>Fill in all required fields:
+                            <ul>
+                                <li>Title</li>
+                                <li>Developer</li>
+                                <li>Release Date</li>
+                                <li>Genre</li>
+                                <li>Description</li>
+                            </ul>
+                        </li>
+                        <li>Click "Add Novel"</li>
+                    </ol>
+                    
+                    <h4>Editing a Novel</h4>
+                    <ol>
+                        <li>Go to the "Edit Novel" tab</li>
+                        <li>Enter the Novel ID (visible on the homepage)</li>
+                        <li>The form will auto-populate with current data</li>
+                        <li>Make your changes and click "Update Novel"</li>
+                    </ol>
+                    
+                    <h4>Deleting a Novel</h4>
+                    <ol>
+                        <li>Go to the "Delete Novel" tab</li>
+                        <li>Enter the Novel ID</li>
+                        <li>Confirm the deletion</li>
+                    </ol>
+                    
+                    <div class="warning-box">
+                        <strong><i class="fas fa-exclamation-triangle"></i> Warning:</strong> Deleting a novel also removes all associated reviews. This action uses database transactions to maintain data integrity.
+                    </div>
+                    
+                    <h3>Viewing Feedback</h3>
+                    <p>Access user feedback through the admin panel to see:</p>
+                    <ul>
+                        <li>Bug reports</li>
+                        <li>Feature requests</li>
+                        <li>Improvement suggestions</li>
+                        <li>General feedback</li>
+                    </ul>
+                    
+                    <h3>Audit Trail</h3>
+                    <p>All administrative actions are logged in the audit trail:</p>
+                    <ul>
+                        <li>Who performed the action</li>
+                        <li>What was changed</li>
+                        <li>When it happened</li>
+                    </ul>
+                </section>
+
+                <!-- Features -->
+                <section id="features" class="help-section">
+                    <h2>Advanced Features</h2>
+                    
+                    <h3>Database Features</h3>
+                    <ul>
+                        <li><strong>ACID Transactions:</strong> All critical operations are atomic and consistent</li>
+                        <li><strong>Foreign Key Constraints:</strong> Maintains referential integrity across tables</li>
+                        <li><strong>Database Views:</strong> Optimized pre-computed queries for statistics</li>
+                        <li><strong>Indexed Searches:</strong> Lightning-fast queries on titles, developers, and genres</li>
+                        <li><strong>Audit Logging:</strong> Complete trail of all database modifications</li>
+                        <li><strong>ID Reuse System:</strong> Deleted novel IDs are recycled efficiently</li>
+                    </ul>
+                    
+                    <h3>Security Features</h3>
+                    <ul>
+                        <li><strong>Bcrypt Password Hashing:</strong> Military-grade password encryption</li>
+                        <li><strong>Role-Based Access Control:</strong> Separate permissions for users and admins</li>
+                        <li><strong>Session Management:</strong> Secure session handling with 24-hour expiry</li>
+                        <li><strong>SQL Injection Protection:</strong> Prepared statements prevent attacks</li>
+                        <li><strong>Input Validation:</strong> CHECK constraints ensure data quality</li>
+                    </ul>
+                    
+                    <h3>Performance Features</h3>
+                    <ul>
+                        <li><strong>Connection Pooling:</strong> Efficient database connections</li>
+                        <li><strong>Write-Ahead Logging (WAL):</strong> Better concurrent access</li>
+                        <li><strong>B-tree Indexes:</strong> Optimized for fast searches</li>
+                        <li><strong>Query Optimization:</strong> Efficient JOINs and aggregate functions</li>
+                    </ul>
+                </section>
+
+                <!-- Security -->
+                <section id="security" class="help-section">
+                    <h2>Security & Privacy</h2>
+                    
+                    <h3>Data Protection</h3>
+                    <p>NovelBase implements multiple layers of security:</p>
+                    
+                    <h4>Password Security</h4>
+                    <div class="code-block">
+                        • Passwords are hashed using bcrypt with salt rounds<br>
+                        • Original passwords are never stored<br>
+                        • Minimum 6 characters required<br>
+                        • Case-insensitive username matching
+                    </div>
+                    
+                    <h4>Access Control</h4>
+                    <ul>
+                        <li><strong>User Role:</strong> Can browse, search, and review novels</li>
+                        <li><strong>Admin Role:</strong> Full database management capabilities</li>
+                        <li><strong>Guest Access:</strong> Browse-only, no reviews or personal data</li>
+                    </ul>
+                    
+                    <h4>Audit Trail</h4>
+                    <p>Every action is logged with:</p>
+                    <ul>
+                        <li>User ID and username</li>
+                        <li>Action type (INSERT, UPDATE, DELETE)</li>
+                        <li>Timestamp</li>
+                        <li>Affected record ID</li>
+                    </ul>
+                    
+                    <div class="info-box">
+                        <strong><i class="fas fa-lock"></i> Privacy:</strong> User reviews are associated with usernames but not exposed through public APIs.
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section id="faq" class="help-section">
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <h3>Q: Can I change my username?</h3>
+                    <p><strong>A:</strong> Currently, usernames cannot be changed after registration. Contact an administrator if you need assistance.</p>
+                    
+                    <h3>Q: Can I edit or delete my review?</h3>
+                    <p><strong>A:</strong> Currently, reviews cannot be edited or deleted once submitted. This maintains data integrity in the audit trail.</p>
+                    
+                    <h3>Q: Why can't I delete a genre?</h3>
+                    <p><strong>A:</strong> Genres that are assigned to visual novels cannot be deleted due to foreign key constraints. Remove the genre from all novels first.</p>
+                    
+                    <h3>Q: What happens to reviews when a novel is deleted?</h3>
+                    <p><strong>A:</strong> All reviews are automatically deleted using CASCADE operations to maintain database consistency.</p>
+                    
+                    <h3>Q: How are novel IDs assigned?</h3>
+                    <p><strong>A:</strong> The system reuses IDs from deleted novels to maintain efficient ID management.</p>
+                    
+                    <h3>Q: Is my data backed up?</h3>
+                    <p><strong>A:</strong> Database administrators should implement regular backup procedures. Contact your admin for backup schedules.</p>
+                </section>
+
+                <!-- Troubleshooting -->
+                <section id="troubleshooting" class="help-section">
+                    <h2>Troubleshooting</h2>
+                    
+                    <h3>Common Issues</h3>
+                    
+                    <h4>Can't Log In</h4>
+                    <ul>
+                        <li>Verify your username is correct (case-insensitive)</li>
+                        <li>Ensure your password is entered correctly</li>
+                        <li>Check if you're using the correct login tab (User vs Admin)</li>
+                        <li>Try clearing your browser cache and cookies</li>
+                    </ul>
+                    
+                    <h4>Review Won't Submit</h4>
+                    <ul>
+                        <li>Ensure you're logged in</li>
+                        <li>Check that your comment is between 10-500 characters</li>
+                        <li>Verify you haven't already reviewed this novel</li>
+                        <li>Select a rating between 1-5 stars</li>
+                    </ul>
+                    
+                    <h4>Search Not Working</h4>
+                    <ul>
+                        <li>Try using different keywords</li>
+                        <li>Clear genre filter and search term</li>
+                        <li>Refresh the page</li>
+                        <li>Check your internet connection</li>
+                    </ul>
+                    
+                    <h4>Admin Features Not Visible</h4>
+                    <ul>
+                        <li>Ensure you're logged in as admin</li>
+                        <li>Use the "Admin Login" tab, not "User Login"</li>
+                        <li>Navigate to /admin directly</li>
+                    </ul>
+                    
+                    <div class="info-box">
+                        <strong><i class="fas fa-life-ring"></i> Need More Help?</strong> Use the <a href="/feedback">Feedback Form</a> to report issues or contact an administrator.
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: var(--space-xl); padding: var(--space-lg) 0; background-color: var(--surface-dark); text-align: center;">
+        <div class="container">
+            <p>&copy; 2025 NovelBase. All rights reserved.</p>
+            <p style="margin-top: var(--space-sm);">
+                <a href="/about">About</a> | 
+                <a href="/help">Help</a> | 
+                <a href="/feedback">Feedback</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.help-nav-link');
+            const sections = document.querySelectorAll('.help-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Update active link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Show corresponding section
+                    const targetId = link.getAttribute('href').substring(1);
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
